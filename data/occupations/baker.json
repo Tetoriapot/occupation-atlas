@@ -65,13 +65,13 @@
       ]
     },
     {
-      "title": "厚生労働省：パン製造業の職業能力評価基準",
-      "url": "https://www.mhlw.go.jp/houdou/2009/03/h0327-9.html",
+      "title": "厚生労働省：職業能力評価基準（パン製造業）",
+      "url": "https://www.mhlw.go.jp/stf/newpage_09204.html",
       "type": "government",
       "supports": [
         "responsibilities"
       ]
     }
   ],
-  "publishedAt": "2026-07-17", "updatedAt": "2026-07-26", "lastReviewedAt": "2026-07-26"
+  "publishedAt": "2026-07-17", "updatedAt": "2026-12-29", "lastReviewedAt": "2026-12-29"
 }

@@ -21,7 +21,8 @@ test("320pxではヘッダーを圧縮し、固定目次をヘッダー直下へ
   assert.match(stylesheet, /@media \(max-width: 400px\)[\s\S]*?--site-header-height:\s*64px/);
   assert.match(stylesheet, /--detail-toc-height:\s*56px/);
   assert.match(stylesheet, /\.occupation-detail__toc--sticky \{[\s\S]*?top:\s*calc\(var\(--site-header-height\) \+ 1px\)/);
-  assert.match(stylesheet, /scroll-margin-top:\s*calc\(var\(--site-header-height\) \+ var\(--detail-toc-height\) \+ 16px\)/);
+  assert.match(stylesheet, /html:has\(\.occupation-detail__toc--sticky\)\s*\{[^}]*scroll-padding-top:\s*calc\(var\(--site-header-height\) \+ var\(--detail-toc-height\) \+ 16px\)/);
+  assert.doesNotMatch(stylesheet, /scroll-margin-top:[^;]*var\(--detail-toc-height\)/);
   assert.match(stylesheet, /\.mobile-menu-label\s*\{?[\s\S]*?display:\s*none/);
   assert.match(stylesheet, /\.occupation-detail__toc-more-panel\s*\{[\s\S]*?width:\s*min\(380px, calc\(100vw - 40px\)\)/);
 });
@@ -46,7 +47,7 @@ test("固定目次は主要5リンクと展開式の全目次に圧縮する", (
 
   assert.ok(primaryToc, "主要目次が必要です");
   assert.equal((primaryToc.match(/<a /g) ?? []).length, 5);
-  assert.match(detailPageSource, /<details className="occupation-detail__toc-more">/);
+  assert.match(detailPageSource, /<LinkMenu className="occupation-detail__toc-more">/);
   assert.match(detailPageSource, /<summary>全目次<\/summary>/);
   assert.match(
     stylesheet,
@@ -56,6 +57,8 @@ test("固定目次は主要5リンクと展開式の全目次に圧縮する", (
     stylesheet,
     /\.occupation-detail__toc-more-panel\s*\{[\s\S]*?max-height:\s*calc\([\s\S]*?overflow-y:\s*auto/,
   );
+  assert.match(stylesheet, /\.occupation-detail__toc-more-panel\s*\{[^}]*max-height:[^;]*var\(--comparison-tray-space, 0px\)/);
+  assert.match(stylesheet, /body:has\(\.global-comparison-tray\)\s*\{[^}]*--comparison-tray-space:/);
   assert.match(
     stylesheet,
     /\.occupation-detail__toc-more summary\s*\{[\s\S]*?min-height:\s*44px/,

@@ -534,6 +534,19 @@ renderedTest("2026年9月の新規10職を固有metadataと関連リンク付き
   assert.match(updates, /2026-09-25/);
 });
 
+renderedTest("12月の追加職の詳細に全目次とリンク先があり、更新情報から追加内容を確認できる", async () => {
+  const html = await htmlFor("/occupations/orthoptist");
+  assertTitle(html, "視能訓練士の仕事内容・創作設定｜探索者職業図鑑");
+  const menu = html.match(/<details class="occupation-detail__toc-more">([\s\S]*?)<\/details>/)?.[1];
+  assert.match(menu, /<summary>全目次<\/summary>/);
+  const links = [...menu.matchAll(/href="#([^"]+)"/g)];
+  assert.equal(links.length, 15);
+  for (const [, id] of links) assert.ok(html.includes(`id="${id}"`), id);
+  const updates = await htmlFor("/updates");
+  assert.match(updates, /2026-12-29-occupation-expansion/);
+  assert.match(updates, /視能訓練士、義肢装具士/);
+});
+
 renderedTest("検索フィルターは閉状態のネイティブdialogとPC用asideを分離する", async () => {
   const html = await htmlFor("/occupations");
   const trigger = html.match(

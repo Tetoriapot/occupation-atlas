@@ -8,7 +8,10 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
-const fullOccupations = (await loadOccupationFiles(repositoryRoot)).map(({ value }) => value);
+// 圧縮率は並び順で変わるため、配信用の generate-data.mjs と同じ図鑑番号順で測る。
+const fullOccupations = (await loadOccupationFiles(repositoryRoot))
+  .map(({ value }) => value)
+  .sort((a, b) => a.id.localeCompare(b.id));
 const searchRecords = createOccupationSearchRecords(fullOccupations);
 const initialSearchRecords = createOccupationSearchBaseRecords(fullOccupations);
 const lazySearchIndex = createOccupationSearchIndex(fullOccupations);

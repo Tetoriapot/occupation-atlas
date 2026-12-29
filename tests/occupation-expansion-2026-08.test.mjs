@@ -38,8 +38,10 @@ test("2026年8月の拡充10職を重複なく収録する", () => {
     assert.equal(occupation.name, name);
     assert.equal(occupation.categoryId, categoryId);
     assert.equal(occupation.publishedAt, "2026-08-23");
-    assert.equal(occupation.updatedAt, "2026-08-23");
-    assert.equal(occupation.lastReviewedAt, "2026-08-23");
+    const revision = ["certified-care-worker", "postal-delivery-worker"].includes(slug)
+      ? "2026-12-29" : "2026-08-23";
+    assert.ok(occupation.updatedAt >= revision);
+    assert.ok(occupation.lastReviewedAt >= occupation.updatedAt);
     assert.ok(occupation.sources.length >= 2);
     assert.ok(occupation.scenarioSituations.length >= 3);
     assert.ok(occupation.creativeIdeas.length >= 2);
@@ -56,12 +58,15 @@ test("介護福祉士は2026年時点の試験制度と経過措置を明記す�
   assert.match(qualificationText, /パート合格/);
   assert.match(qualificationText, /翌年・翌々年/);
   assert.match(qualificationText, /経過措置/);
-  assert.match(qualificationText, /資格取得完了ではない/);
+  assert.match(qualificationText, /一部のパートに合格しただけでは資格を取得できない/);
+  assert.match(qualificationText, /令和13年度までの養成施設卒業者.*5年間/);
+  assert.match(qualificationText, /令和9〜13年度の卒業者は.*有効期限までに国家試験に合格/);
+  assert.match(qualificationText, /令和8年度までの対象者.*従事.*届け出/);
   assert.ok(
     occupation.sources.some(({ url }) => url.includes("newpage_71070")),
   );
   assert.ok(
-    occupation.sources.some(({ url }) => url.endsWith("001580746.pdf")),
+    occupation.sources.some(({ url }) => url.endsWith("/touroku/info/info_keika.html")),
   );
 });
 

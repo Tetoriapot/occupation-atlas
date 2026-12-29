@@ -86,7 +86,7 @@ export default function AboutPage() {
         </section>
 
         <footer className="about-content__footer">
-          <p>職業から、次のキャラクターの輪郭を探してみましょう。</p>
+          <p>職業情報をキャラクター設定に利用できます。</p>
           <Link className="button-link" href="/occupations">職業を探す</Link>
         </footer>
       </article>

@@ -57,8 +57,12 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--site-header-height) + var(--detail-toc-height) + 16px);
+  scroll-padding-top: calc(var(--site-header-height) + 16px);
   background: var(--paper);
+}
+
+html:has(.occupation-detail__toc--sticky) {
+  scroll-padding-top: calc(var(--site-header-height) + var(--detail-toc-height) + 16px);
 }
 
 body {
@@ -1481,12 +1485,14 @@ h3 {
 
 .home-hero-copy {
   align-self: center;
+  container-type: inline-size;
 }
 
 .home-hero h1 {
   max-width: 780px;
   margin: 12px 0 18px;
-  font-size: clamp(2.35rem, 10vw, 5.3rem);
+  font-size: clamp(1.55rem, 9cqi, 4.5rem);
+  text-wrap: balance;
   line-height: 1.15;
   letter-spacing: -0.025em;
 }
@@ -2182,7 +2188,8 @@ h3 {
 }
 
 body:has(.global-comparison-tray) {
-  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  --comparison-tray-space: calc(76px + env(safe-area-inset-bottom));
+  padding-bottom: var(--comparison-tray-space);
 }
 
 .global-comparison-tray {
@@ -2418,10 +2425,6 @@ body:has(.global-comparison-tray) {
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 800;
-}
-
-[id] {
-  scroll-margin-top: calc(var(--site-header-height) + var(--detail-toc-height) + 16px);
 }
 
 /* Occupation detail */
@@ -2768,7 +2771,7 @@ body:has(.global-comparison-tray) {
   right: 0;
   display: grid;
   width: min(380px, calc(100vw - 40px));
-  max-height: calc(100dvh - var(--site-header-height) - var(--detail-toc-height) - 28px);
+  max-height: calc(100dvh - var(--site-header-height) - var(--detail-toc-height) - 28px - var(--comparison-tray-space, 0px));
   padding: 8px;
   overflow-y: auto;
   color: var(--ink);
@@ -2794,6 +2797,11 @@ body:has(.global-comparison-tray) {
   z-index: 15;
   top: calc(var(--site-header-height) + 1px);
   box-shadow: 0 7px 12px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+/* 目次が上端に固定される前に開いた場合も、比較バーの手前に表示する。 */
+.occupation-detail__toc--sticky:has(.occupation-detail__toc-more[open]) {
+  z-index: 71;
 }
 
 .occupation-detail__section-nav {
@@ -2972,10 +2980,6 @@ body:has(.global-comparison-tray) {
   font-size: 0.82rem;
 }
 
-.occupation-section--setting-ideas {
-  scroll-margin-top: calc(var(--site-header-height) + var(--detail-toc-height) + 16px);
-}
-
 .occupation-setting {
   display: grid;
   gap: 14px;
@@ -3090,10 +3094,6 @@ body:has(.global-comparison-tray) {
   color: var(--ink);
 }
 
-.occupation-section--scenario-situations {
-  scroll-margin-top: calc(var(--site-header-height) + var(--detail-toc-height) + 16px);
-}
-
 .scenario-situation-grid {
   display: grid;
   gap: 12px;
@@ -3183,10 +3183,6 @@ body:has(.global-comparison-tray) {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
-}
-
-.creative-card--anchor-target {
-  scroll-margin-top: calc(var(--site-header-height) + var(--detail-toc-height) + 16px);
 }
 
 .creative-card__marker {
@@ -3516,7 +3512,7 @@ body:has(.global-comparison-tray) {
 
 .update-entry {
   padding: clamp(20px, 4vw, 32px);
-  scroll-margin-top: calc(var(--site-header-height) + 20px);
+  scroll-margin-top: 4px;
 }
 
 .update-entry__header {
@@ -3842,10 +3838,6 @@ body:has(.global-comparison-tray) {
     gap: 44px;
   }
 
-  .home-hero h1 {
-    font-size: clamp(3.5rem, 7vw, 5.3rem);
-  }
-
   .home-section {
     padding-block: 78px;
   }
@@ -3992,6 +3984,12 @@ body:has(.global-comparison-tray) {
 
   .creative-card:first-child {
     grid-column: span 2;
+  }
+}
+
+@media (max-height: 420px) {
+  .occupation-section {
+    padding-block: 16px;
   }
 }
 

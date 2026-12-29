@@ -7,6 +7,14 @@ const explorerSource = await readFile(
   "utf8",
 );
 
+test("検索や比較で全文検索データの取得に失敗したら自動で再試行しない", () => {
+  assert.match(
+    explorerSource,
+    /if \(searchIndexStatus !== "idle"\) return;[^}]*comparisonSlugs\.length[^}]*tokenizeSearchQuery\(queryDraft\)[^}]*ensureFullTextSearchIndex\(\);/,
+  );
+  assert.match(explorerSource, /onClick=\{ensureFullTextSearchIndex\}/);
+});
+
 test("モバイル絞り込みはネイティブdialogのcancel既定動作で閉じる", () => {
   const cancelHandler = explorerSource.match(
     /onCancel=\{\(\) => \{([\s\S]*?)\n\s*\}\}/,

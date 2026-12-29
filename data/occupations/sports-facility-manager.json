@@ -158,8 +158,8 @@
   "featured": {},
   "sources":[
     {
-      "title": "日本スポーツ振興センター：スポーツ施設の運営",
-      "url": "https://www.jpnsport.go.jp/corp/gyoumu/tabid/423/Default.aspx",
+      "title": "日本スポーツ振興センター：スポーツ施設の運営及びスポーツの普及・振興に関する業務",
+      "url": "https://www.jpnsport.go.jp/business/facility/index.html",
       "type": "government",
       "supports": [
         "responsibilities"
@@ -175,6 +175,6 @@
     }
   ],
   "publishedAt": "2026-07-17",
-  "updatedAt": "2026-07-26",
-  "lastReviewedAt": "2026-07-26"
+  "updatedAt": "2026-12-29",
+  "lastReviewedAt": "2026-12-29"
 }

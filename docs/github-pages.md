@@ -5,7 +5,7 @@
 - 公開用リポジトリ: https://github.com/Tetoriapot/occupation-atlas
 - 公開先: https://tetoriapot.github.io/occupation-atlas/
 - Next.jsの `output: export` で静的ページを生成。既存のSites用 `pnpm build` は変更しない。
-- 全260職・20カテゴリーと固定ページを生成し、検索・候補保存・比較・本日の一職はブラウザーで動作する。
+- 全270職・20カテゴリーと固定ページを生成し、検索・候補保存・比較・本日の一職はブラウザーで動作する。
 - GitHub Pagesにはサーバー、Cloudflare Worker、認証情報は不要。
 
 ## ローカルの確認
@@ -20,6 +20,8 @@ pnpm test:pages
 ```
 
 出力先は `out/`。`file://` で直接開くのではなく、`/occupation-atlas/` を `out/` に対応させた静的HTTPサーバーで確認する。
+
+Windowsでは、`pnpm build:pages` がページの先読みに使うファイルを、ルーターが要求するドット区切りのファイル名でも出力する。`pnpm test:pages` で全ページの先読み用ファイルがそろっているか確認できる。
 
 ## 公開と更新
 

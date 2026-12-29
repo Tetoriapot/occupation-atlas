@@ -429,14 +429,11 @@ export function OccupationExplorer({
   }, [cancelScheduledQueryCommit, commitFilters, isComposingQuery, queryDraft]);
 
   useEffect(() => {
-    if (tokenizeSearchQuery(queryDraft).length === 0) return;
-    ensureFullTextSearchIndex();
-  }, [ensureFullTextSearchIndex, queryDraft]);
-
-  useEffect(() => {
-    if (comparisonSlugs.length === 0) return;
-    ensureFullTextSearchIndex();
-  }, [comparisonSlugs.length, ensureFullTextSearchIndex]);
+    if (searchIndexStatus !== "idle") return;
+    if (comparisonSlugs.length > 0 || tokenizeSearchQuery(queryDraft).length > 0) {
+      ensureFullTextSearchIndex();
+    }
+  }, [comparisonSlugs.length, ensureFullTextSearchIndex, queryDraft, searchIndexStatus]);
 
   useEffect(() => {
     if (!filtersOpen) return;

@@ -66,7 +66,7 @@
       "平日日勤が中心の部署が多いが、窓口やシステム運用などで交替制を採る場合もある。警察署、本部、免許関係施設など異動先は幅広い。"
     ],
     "annualIncome": {
-      "summary": "警視庁の令和8年度警察行政職員Ⅰ類採用情報では、令和8年1月1日現在の初任給例は290,400円（地域手当20％込み）。東京都で採用される時点の月額例であり、警察署事務へ配属された後の年収を示すものではない。",
+      "summary": "警視庁の令和9年度警察行政職員Ⅰ類採用情報では、令和8年1月1日現在の初任給例は290,400円（地域手当20％込み）。東京都で採用される時点の月額例であり、警察署事務へ配属された後の年収を示すものではない。",
       "note": "290,400円は警視庁のⅠ類採用時の参考例で、警察行政職員の特定部署・配属固有の年収ではない。自治体、採用区分、職歴加算、所属、職位、勤務制、時間外勤務、各種手当により実際の給与は異なる。"
     },
     "suitableFor": [
@@ -172,17 +172,24 @@
       ]
     },
     {
-      "title": "警視庁：令和8年度警察行政職員Ⅰ類採用情報",
+      "title": "警視庁：警察行政職員（Ⅰ類）採用情報",
       "url": "https://www.keishicho.metro.tokyo.lg.jp/saiyo/recruit/info-staff1.html",
       "type": "government",
       "supports": [
         "qualifications",
-        "workStyle",
+        "workStyle"
+      ]
+    },
+    {
+      "title": "警視庁：給与・昇任制度",
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/saiyo/welfare/salary-step.html",
+      "type": "government",
+      "supports": [
         "annualIncome"
       ]
     }
   ],
   "publishedAt": "2026-07-17",
-  "updatedAt": "2026-07-26",
-  "lastReviewedAt": "2026-07-26"
+  "updatedAt": "2026-12-29",
+  "lastReviewedAt": "2026-12-29"
 }

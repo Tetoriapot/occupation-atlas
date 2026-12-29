@@ -12,6 +12,7 @@ import { CreativeInformationAnchored } from "@/app/components/occupation/creativ
 import { DetailActions } from "@/app/components/occupation/detail-actions";
 import { OccupationSelectionTools } from "@/app/components/occupation/occupation-selection-tools";
 import { Breadcrumbs } from "@/app/components/layout/breadcrumbs";
+import { LinkMenu } from "@/app/components/layout/mobile-menu";
 import {
   getAllOccupations,
   getCategoryById,
@@ -332,7 +333,7 @@ export default async function OccupationDetailPage({ params }: OccupationPagePro
             <a href="#aptitude">適性・技能</a>
             <a href="#related-occupations">関連・資料</a>
           </div>
-          <details className="occupation-detail__toc-more">
+          <LinkMenu className="occupation-detail__toc-more">
             <summary>全目次</summary>
             <div className="occupation-detail__toc-more-panel">
               <a href="#quick-summary">30秒要約</a>
@@ -351,7 +352,7 @@ export default async function OccupationDetailPage({ params }: OccupationPagePro
               <a href="#related-occupations">関連職業</a>
               <a href="#sources">参考資料</a>
             </div>
-          </details>
+          </LinkMenu>
         </nav>
 
         <OccupationOverview overview={occupation.overview} />

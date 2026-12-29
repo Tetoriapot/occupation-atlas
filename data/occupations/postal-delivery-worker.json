@@ -146,10 +146,10 @@
   "featured": {},
   "sources": [
     {
-      "title": "日本郵政グループ：郵便局の窓口業務・配達業務を学ぶ2日間",
-      "url": "https://recruit.japanpost.jp/internship/jp-post/experience_area-general.html",
+      "title": "日本郵政グループ：仕事・人を知る（日本郵便・集配営業部）",
+      "url": "https://recruit.japanpost.jp/job-and-people/ss_2022_p/",
       "type": "public-information",
-      "supports": ["responsibilities", "education"]
+      "supports": ["responsibilities", "workStyle"]
     },
     {
       "title": "日本郵政グループ：採用情報 募集要項",
@@ -159,6 +159,6 @@
     }
   ],
   "publishedAt": "2026-08-23",
-  "updatedAt": "2026-08-23",
-  "lastReviewedAt": "2026-08-23"
+  "updatedAt": "2026-12-29",
+  "lastReviewedAt": "2026-12-29"
 }

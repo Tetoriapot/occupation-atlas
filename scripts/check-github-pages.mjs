@@ -13,6 +13,13 @@ const paths = ["", "about", "categories", "occupations", "updates",
 const checkedAssets = new Set();
 for (const path of paths) {
   const html = await readFile(join("out", path, "index.html"), "utf8");
+  const segments = path ? path.split("/") : [];
+  if (segments.length === 2) segments[1] = "$d$slug";
+  let prefix = "__next";
+  for (const segment of [...segments, "__PAGE__"]) {
+    prefix += "." + segment;
+    await access(join("out", path, prefix + ".txt"));
+  }
   const expectedUrl = `${siteUrl.origin}${basePath}/${path ? `${path}/` : ""}`;
   assert.ok(html.includes(`rel="canonical" href="${expectedUrl}"`), `${path}: canonicalが違います`);
   assert.match(html, /<h1\b/);
