@@ -19,6 +19,13 @@ type Props = {
   onClearComparison: () => void;
 };
 
+// 比較欄は遅延読み込みのため、リンク先への移動時には見出しがまだ存在しないことがある。
+function showComparisonTarget(heading: HTMLHeadingElement | null) {
+  if (!heading || window.location.hash !== "#comparison-title") return;
+  heading.scrollIntoView({ block: "start", behavior: "instant" });
+  heading.focus({ preventScroll: true });
+}
+
 export function OccupationWorkspace({
   savedOccupations,
   comparisonOccupations,
@@ -120,7 +127,7 @@ export function OccupationWorkspace({
           <div className="workspace-heading">
             <div>
               <span className="eyebrow">COMPARE</span>
-              <h2 id="comparison-title">職業を比較</h2>
+              <h2 id="comparison-title" tabIndex={-1} ref={showComparisonTarget}>職業を比較</h2>
               <p>
                 {comparisonOccupations.length}/{comparisonLimit}件を選択中
               </p>

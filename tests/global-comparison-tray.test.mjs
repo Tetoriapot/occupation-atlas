@@ -34,6 +34,14 @@ test("比較トレイは共通レイアウトに1つだけ配置される", () =
   assert.match(traySource, /比較候補は\{comparisonCount\}件/);
 });
 
+test("比較リンクから遅延表示した見出しに移動し、通常の比較追加では移動しない", () => {
+  assert.match(traySource, /#comparison-title/);
+  assert.match(workspaceSource, /<h2 id="comparison-title"[^>]*ref=\{showComparisonTarget\}/);
+  assert.match(workspaceSource, /if \(!heading \|\| window\.location\.hash !== "#comparison-title"\) return;/);
+  assert.match(workspaceSource, /heading\.scrollIntoView\(/);
+  assert.match(workspaceSource, /heading\.focus\(/);
+});
+
 test("カードと詳細の候補操作は重複した比較画面リンクを描画しない", () => {
   assert.doesNotMatch(selectionToolsSource, /比較画面を見る/);
   assert.doesNotMatch(selectionToolsSource, /occupation-selection-tools__view/);

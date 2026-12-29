@@ -446,6 +446,7 @@ h3 {
 
 .page-hero-compact h1 {
   font-size: clamp(1.8rem, 5vw, 3rem);
+  text-wrap: balance;
 }
 
 .breadcrumbs {
@@ -2291,6 +2292,7 @@ body:has(.global-comparison-tray) {
 .workspace-heading h2 {
   margin: 3px 0 0;
   font-size: 1.15rem;
+  scroll-margin-top: 3rem;
 }
 
 .workspace-heading p,
